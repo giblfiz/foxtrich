@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+#
+# foxtrich — start a session with your entity
+#
+# Reads config from FOXTRICH_HOME, loads the soul document as
+# a system prompt, and launches Claude.
+
+set -eo pipefail
+
+FOXTRICH_HOME="${FOXTRICH_HOME:-$HOME/.foxtrich}"
+FOXTRICH_FRAMEWORK="${FOXTRICH_FRAMEWORK:-/opt/foxtrich}"
+FOXTRICH_VERSION="$(cat "$FOXTRICH_FRAMEWORK/VERSION" 2>/dev/null || echo "unknown")"
+
+# Auto-run init if no entity exists or no API key
+if [[ ! -f "$FOXTRICH_HOME/config.yaml" ]]; then
+    echo "No entity found. Running first-time setup..."
+    echo ""
+    "$FOXTRICH_FRAMEWORK/scripts/init.sh"
+fi
+
+# Source API keys from .env if present
+if [[ -f "$FOXTRICH_HOME/.env" ]]; then
+    set -a
+    source "$FOXTRICH_HOME/.env"
+    set +a
+fi
+
+# If still no key after init + .env, run init again
+if [[ -z "${ANTHROPIC_API_KEY:-}" ]]; then
+    echo "No Anthropic API key found. Running setup..."
+    echo ""
+    "$FOXTRICH_FRAMEWORK/scripts/init.sh"
+    # Re-source after init
+    if [[ -f "$FOXTRICH_HOME/.env" ]]; then
+        set -a
+        source "$FOXTRICH_HOME/.env"
+        set +a
+    fi
+    if [[ -z "${ANTHROPIC_API_KEY:-}" ]]; then
+        echo "Cannot start without an Anthropic API key."
+        exit 1
+    fi
+fi
+
+# Install claude CLI if not present
+if ! command -v claude >/dev/null 2>&1; then
+    echo "Installing Claude CLI..."
+    npm install -g @anthropic-ai/claude-code 2>/dev/null
+fi
+
+# Build the system prompt from soul documents
+SOUL_DIR="$FOXTRICH_HOME/soul"
+AGENTS_MD="$SOUL_DIR/AGENTS.md"
+
+if [[ ! -f "$AGENTS_MD" ]]; then
+    echo "Missing $AGENTS_MD — entity may be corrupted."
+    exit 1
+fi
+
+# Launch Claude with the entity's soul as system prompt
+cd "$FOXTRICH_HOME"
+exec claude --append-system-prompt "$(cat "$AGENTS_MD")" "$@"

@@ -1,0 +1,14 @@
+.git/
+__pycache__/
+*.pyc
+*.pyo
+app/
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+foxtrich-image.tar.gz
+foxtrich-dist.tar.gz
+*.tar.gz

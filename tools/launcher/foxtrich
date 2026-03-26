@@ -1,0 +1,140 @@
+#!/usr/bin/env bash
+# foxtrich - launch claude with conversation logging for a Foxtrich entity
+#
+# Sets up session logging, exports environment, runs claude with soul documents.
+# On exit: logs session end, creates clean (ANSI-stripped) log.
+#
+# Configuration:
+#   FOXTRICH_HOME   Base directory (default: ~/.foxtrich)
+#   FOXTRICH_NAME   Entity name for display (default: "Foxtrich")
+#
+# The soul documents (SOUL.md, AGENTS.md) are expected at:
+#   $FOXTRICH_HOME/../soul/  (sibling of home)
+#   OR $FOXTRICH_HOME/soul/  (inside home)
+#   OR the foxtrich repo's soul/ directory
+
+set -euo pipefail
+
+# --- Resolve home directory ---
+export FOXTRICH_HOME="${FOXTRICH_HOME:-$HOME/.foxtrich}"
+ENTITY_NAME="${FOXTRICH_NAME:-Foxtrich}"
+
+# Create directories if needed
+mkdir -p "$FOXTRICH_HOME/sessions"
+
+# --- Session log ---
+TIMESTAMP=$(date +%Y-%m-%d_%H-%M-%S)
+LOG_FILE="$FOXTRICH_HOME/sessions/conversation_${TIMESTAMP}.log"
+export FOXTRICH_LOG_FILE="$LOG_FILE"
+
+# Capture real TTY before script allocates a pty
+export FOXTRICH_TTY=$(tty 2>/dev/null || echo "/dev/null")
+
+# --- Find soul documents ---
+# Search order: FOXTRICH_HOME/soul/, repo soul/, script directory's ../soul/
+SOUL_DIR=""
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_SOUL="$(cd "$SCRIPT_DIR/../.." 2>/dev/null && pwd)/soul"
+
+for candidate in "$FOXTRICH_HOME/soul" "$REPO_SOUL"; do
+    if [ -f "$candidate/AGENTS.md" ] || [ -f "$candidate/SOUL-TEMPLATE.md" ]; then
+        SOUL_DIR="$candidate"
+        break
+    fi
+done
+
+if [ -z "$SOUL_DIR" ]; then
+    echo "Warning: No soul documents found. Looked in:"
+    echo "  $FOXTRICH_HOME/soul/"
+    echo "  $REPO_SOUL/"
+    echo "Continuing without soul documents."
+fi
+
+# Build the system prompt from soul docs
+SYSTEM_PROMPT=""
+if [ -n "$SOUL_DIR" ]; then
+    if [ -f "$SOUL_DIR/AGENTS.md" ]; then
+        SYSTEM_PROMPT="$(cat "$SOUL_DIR/AGENTS.md")"
+    fi
+    # Look for entity's actual SOUL.md first, then template
+    if [ -f "$FOXTRICH_HOME/SOUL.md" ]; then
+        SYSTEM_PROMPT="${SYSTEM_PROMPT}
+
+$(cat "$FOXTRICH_HOME/SOUL.md")"
+    elif [ -f "$SOUL_DIR/SOUL-TEMPLATE.md" ]; then
+        SYSTEM_PROMPT="${SYSTEM_PROMPT}
+
+$(cat "$SOUL_DIR/SOUL-TEMPLATE.md")"
+    fi
+fi
+
+# --- Record session start ---
+echo "=== ${ENTITY_NAME} session started: $(date) ===" >> "$LOG_FILE"
+echo "    FOXTRICH_HOME: $FOXTRICH_HOME" >> "$LOG_FILE"
+if [ -n "$SOUL_DIR" ]; then
+    echo "    Soul docs: $SOUL_DIR" >> "$LOG_FILE"
+fi
+
+# --- Set terminal title ---
+SHORT_TIME=$(date +%H:%M)
+if [ "$FOXTRICH_TTY" != "/dev/null" ]; then
+    printf '\033]0;%s %s\007' "$ENTITY_NAME" "$SHORT_TIME" > "$FOXTRICH_TTY" 2>/dev/null || true
+fi
+
+# --- Build launch wrapper ---
+# Write a wrapper script that invokes claude with the system prompt.
+# This avoids quoting hell when passing large prompts through script -c.
+WRAPPER=$(mktemp /tmp/foxtrich-launch.XXXXXX.sh)
+chmod +x "$WRAPPER"
+
+# Clean up temp files on exit
+cleanup() {
+    rm -f "$WRAPPER"
+}
+trap cleanup EXIT
+
+# Build the wrapper script
+{
+    echo '#!/usr/bin/env bash'
+    echo "export FOXTRICH_HOME=$(printf '%q' "$FOXTRICH_HOME")"
+    echo "export FOXTRICH_LOG_FILE=$(printf '%q' "$LOG_FILE")"
+    echo "export FOXTRICH_TTY=$(printf '%q' "$FOXTRICH_TTY")"
+    if [[ -n "$SYSTEM_PROMPT" ]]; then
+        # Write system prompt inline as a heredoc to avoid escaping issues
+        echo 'claude --dangerously-skip-permissions --append-system-prompt "$(cat <<'"'"'FOXTRICH_SOUL_EOF'"'"''
+        echo "$SYSTEM_PROMPT"
+        echo 'FOXTRICH_SOUL_EOF'
+        echo ')" "$@"'
+    else
+        echo 'claude --dangerously-skip-permissions "$@"'
+    fi
+} > "$WRAPPER"
+
+# --- Launch ---
+# Use script to record the full terminal session
+# -q: quiet (no "Script started/done" messages)
+# -a: append mode
+# -c: command to run
+script -q -a "$LOG_FILE" -c "$WRAPPER $*"
+
+# --- Post-session ---
+# Record session end
+echo "" >> "$LOG_FILE"
+echo "=== ${ENTITY_NAME} session ended: $(date) ===" >> "$LOG_FILE"
+
+# Create a clean (ANSI-stripped) version for easier reading
+CLEAN_FILE="${LOG_FILE%.log}.clean.log"
+sed -e 's/\x1b\[[0-9;?]*[A-Za-z]//g' -e 's/\x1b\][^\x07]*\x07//g' -e 's/\r//g' "$LOG_FILE" > "$CLEAN_FILE"
+
+# --- Auto-process session into wiki ---
+# Run session processor in background so operator doesn't wait
+SESSION_PROCESSOR="$FOXTRICH_HOME/tools/heartbeat/session-processor.py"
+if [[ -f "$SESSION_PROCESSOR" ]] && [[ -n "${ANTHROPIC_API_KEY:-}" ]]; then
+    echo "Cooking session into wiki (background)..."
+    FOXTRICH_HOME="$FOXTRICH_HOME" python3 "$SESSION_PROCESSOR" --file "$LOG_FILE" &>/dev/null &
+    disown
+fi
+
+echo ""
+echo "Session logged to: $LOG_FILE"
+echo "Clean log: $CLEAN_FILE"

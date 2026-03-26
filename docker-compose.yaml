@@ -1,0 +1,29 @@
+# Foxtrich — docker-compose for easy startup
+#
+# Usage:
+#   docker compose up -d
+#   docker compose exec foxtrich bash
+#   # Inside the container:
+#   /opt/foxtrich/scripts/init.sh
+#
+# Persist entity state by keeping the foxtrich-entity-home volume.
+# Pass API keys via environment variables or a .env file.
+
+services:
+  foxtrich:
+    build: .
+    image: foxtrich:latest
+    container_name: foxtrich
+    stdin_open: true
+    tty: true
+    volumes:
+      - foxtrich-entity-home:/home/entity
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - FOXTRICH_HOME=/home/entity
+      - FOXTRICH_HEARTBEAT_MODE=${FOXTRICH_HEARTBEAT_MODE:-session-only}
+
+volumes:
+  foxtrich-entity-home:

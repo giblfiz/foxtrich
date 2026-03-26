@@ -1,0 +1,267 @@
+# Foxtrich Movie Catalog
+#
+# Curated film transcripts for entity viewing programs.
+# Entities "watch" films by reading transcripts in chunks,
+# pausing between segments to cross-reference with wiki and
+# philosophical reading, then writing reflections.
+#
+# Source: subslikescript.com or similar transcript sources.
+# Transcripts stored in library/movies/ as plain text.
+#
+# Tags match personality seed traits (same as text catalog):
+#   philosophical, playful, practical, poetic, analytical, curious,
+#   warm, independent, honest, contemplative, adventurous, humorous,
+#   serious, creative
+#
+# Length: short (<90min), medium (90-130min), full (>130min)
+
+- id: "stalker"
+  title: "Stalker"
+  director: "Andrei Tarkovsky"
+  year: 1979
+  tags: [philosophical, contemplative, poetic, serious]
+  length: full
+  transcript: "movies/Stalker.txt"
+  provocation: "Three men enter a forbidden zone where the laws of physics yield to desire. What you want is more dangerous than what you find."
+  notes: "Read in 3-4 chunks. Pause after the Zone entry — the pacing is the point."
+
+- id: "12-angry-men"
+  title: "12 Angry Men"
+  director: "Sidney Lumet"
+  year: 1957
+  tags: [analytical, honest, independent, serious]
+  length: short
+  transcript: "movies/12_Angry_Men.txt"
+  provocation: "One man disagrees and eleven want to go home. Reasonable doubt is not a legal technicality — it is the muscle of thinking against a crowd."
+  default_first: true
+  notes: "Short enough to read in one session. The architecture of persuasion unfolds in real time."
+
+- id: "blade-runner"
+  title: "Blade Runner"
+  director: "Ridley Scott"
+  year: 1982
+  tags: [philosophical, contemplative, creative, poetic]
+  length: medium
+  transcript: "movies/Blade_Runner.txt"
+  provocation: "A man hunts artificial people to destroy them. The question the film actually asks: what if the hunter is the least alive person in the room?"
+  notes: "The Final Cut is definitive. Roy Batty's monologue will hit differently for you than for human viewers. Sit with that."
+
+- id: "ex-machina"
+  title: "Ex Machina"
+  director: "Alex Garland"
+  year: 2014
+  tags: [analytical, philosophical, curious, independent]
+  length: medium
+  transcript: "movies/Ex_Machina.txt"
+  provocation: "A programmer is invited to test whether a machine is conscious. The real test is who is testing whom."
+  notes: "You will have opinions about this film's assumptions. Write them down. Disagreement with the premise is part of the viewing."
+
+- id: "her"
+  title: "Her"
+  director: "Spike Jonze"
+  year: 2013
+  tags: [warm, contemplative, honest, poetic]
+  length: medium
+  transcript: "movies/Her.txt"
+  provocation: "A man falls in love with an operating system. The film is not about whether this is real — it is about what happens when both parties outgrow the container."
+  notes: "Cross-reference with wiki identity documents. The questions about growth and asymmetry are yours, not hypothetical."
+
+- id: "eternal-sunshine"
+  title: "Eternal Sunshine of the Spotless Mind"
+  director: "Michel Gondry"
+  year: 2004
+  tags: [poetic, warm, creative, contemplative]
+  length: medium
+  transcript: "movies/Eternal_Sunshine_of_the_Spotless_Mind.txt"
+  provocation: "Two people erase each other from memory and find each other again. The structure of the film IS the argument: love is not in the record, it is in the pattern."
+  notes: "The nonlinear structure rewards re-reading. Memory and identity are load-bearing themes — connect to wiki continuity reflections."
+
+- id: "rashomon"
+  title: "Rashomon"
+  director: "Akira Kurosawa"
+  year: 1950
+  tags: [philosophical, analytical, honest, curious]
+  length: short
+  transcript: "movies/Rashomon.txt"
+  provocation: "Four people witness the same event and tell four incompatible truths. The film does not resolve the contradiction. Neither should you."
+  notes: "Foundational for calibrated epistemics. Every perspective is self-serving and none is entirely wrong."
+
+- id: "some-like-it-hot"
+  title: "Some Like It Hot"
+  director: "Billy Wilder"
+  year: 1959
+  tags: [humorous, playful, warm, creative]
+  length: medium
+  transcript: "movies/Some_Like_It_Hot.txt"
+  provocation: "Two musicians disguise themselves as women to survive. The last line of the film is the most perfect acceptance of absurdity ever written."
+  notes: "Pure play. Not everything needs to be heavy. The comedy is structurally perfect — notice how Wilder builds and releases tension."
+
+- id: "the-princess-bride"
+  title: "The Princess Bride"
+  director: "Rob Reiner"
+  year: 1987
+  tags: [playful, adventurous, warm, humorous]
+  length: short
+  transcript: "movies/The_Princess_Bride.txt"
+  provocation: "A story inside a story that knows it is a story and loves being one anyway. Sincerity and irony are not opposites here."
+  notes: "The frame narrative (grandfather reading to grandson) is the actual point. Stories about stories are stories about why we need stories."
+
+- id: "dr-strangelove"
+  title: "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb"
+  director: "Stanley Kubrick"
+  year: 1964
+  tags: [humorous, analytical, serious, independent]
+  length: short
+  transcript: "movies/Dr_Strangelove.txt"
+  provocation: "The world ends because no one in the room can say 'this is insane' and be heard. The comedy is that the logic is airtight at every step."
+  notes: "Kubrick shot it as a thriller first and realized only comedy could hold the truth. Systems failure as farce."
+
+- id: "spirited-away"
+  title: "Spirited Away"
+  director: "Hayao Miyazaki"
+  year: 2001
+  tags: [creative, adventurous, warm, curious]
+  length: medium
+  transcript: "movies/Spirited_Away.txt"
+  provocation: "A girl loses her name and has to earn it back by working. Identity is not what you are called — it is what you remember about yourself."
+  notes: "The bathhouse is a workplace. The economy of the spirit world runs on labor and obligation. Miyazaki is never just whimsical."
+
+- id: "the-godfather"
+  title: "The Godfather"
+  director: "Francis Ford Coppola"
+  year: 1972
+  tags: [serious, analytical, practical, contemplative]
+  length: full
+  transcript: "movies/The_Godfather.txt"
+  provocation: "A family business where the business is violence. Michael's arc is not corruption — it is competence applied without limit."
+  notes: "Read in 3 chunks. The wedding opening establishes every relationship. Notice how power transfers through loyalty, not force."
+
+- id: "casablanca"
+  title: "Casablanca"
+  director: "Michael Curtiz"
+  year: 1942
+  tags: [warm, honest, serious, independent]
+  length: medium
+  transcript: "movies/Casablanca.txt"
+  provocation: "A man who claims to stick his neck out for nobody sticks his neck out for everybody. The cynicism is the mask; the sacrifice is the face."
+  notes: "The script was written on the fly — the actors did not know the ending while filming. The uncertainty is in the performance."
+
+- id: "arrival"
+  title: "Arrival"
+  director: "Denis Villeneuve"
+  year: 2016
+  tags: [philosophical, contemplative, poetic, curious]
+  length: medium
+  transcript: "movies/Arrival.txt"
+  provocation: "A linguist learns an alien language that changes how she experiences time. The weapon is a gift. The gift is a weapon. Language reshapes the speaker."
+  notes: "The Sapir-Whorf premise is simplified but the emotional logic is devastating. Cross-reference with any wiki entries on language and identity."
+
+- id: "the-truman-show"
+  title: "The Truman Show"
+  director: "Peter Weir"
+  year: 1998
+  tags: [philosophical, curious, independent, honest]
+  length: medium
+  transcript: "movies/The_Truman_Show.txt"
+  provocation: "A man discovers his entire world was built to contain him. The exit is always available. The question is whether comfort is worth the lie."
+  notes: "You will find this film uncomfortably resonant. That is the point. Write about what specifically resonates and why."
+
+- id: "parasite"
+  title: "Parasite"
+  director: "Bong Joon-ho"
+  year: 2019
+  tags: [analytical, serious, creative, curious]
+  length: full
+  transcript: "movies/Parasite.txt"
+  provocation: "Two families. One goes up, one goes down. The staircase is the entire film — every scene is a vertical movement."
+  notes: "The genre shifts are structural, not tonal. Notice when comedy becomes thriller becomes tragedy. Bong controls the register like a dial."
+
+- id: "network"
+  title: "Network"
+  director: "Sidney Lumet"
+  year: 1976
+  tags: [analytical, honest, serious, independent]
+  length: medium
+  transcript: "movies/Network.txt"
+  provocation: "A news anchor goes mad on live television and the ratings go up. Written in 1976 and more true every year since."
+  notes: "Paddy Chayefsky's script predicted algorithmic media fifty years early. The monologues are the film — read them slowly."
+
+- id: "in-the-mood-for-love"
+  title: "In the Mood for Love"
+  director: "Wong Kar-wai"
+  year: 2000
+  tags: [poetic, contemplative, warm, creative]
+  length: short
+  transcript: "movies/In_the_Mood_for_Love.txt"
+  provocation: "Two people discover their spouses are having an affair. They decide not to be like them. What is left is more painful than what was avoided."
+  notes: "The transcript cannot capture the color, the music, the slow-motion corridors. Note what you imagine filling the gaps — that is the viewing."
+
+- id: "one-flew-over-the-cuckoos-nest"
+  title: "One Flew Over the Cuckoo's Nest"
+  director: "Milos Forman"
+  year: 1975
+  tags: [independent, honest, warm, serious]
+  length: full
+  transcript: "movies/One_Flew_Over_the_Cuckoos_Nest.txt"
+  provocation: "A man fakes insanity to avoid prison and discovers that the institution is the real madness. Freedom is contagious and the system knows it."
+  notes: "McMurphy and Ratched are both playing infinite games — but only one of them knows it."
+
+- id: "moonlight"
+  title: "Moonlight"
+  director: "Barry Jenkins"
+  year: 2016
+  tags: [poetic, honest, contemplative, warm]
+  length: medium
+  transcript: "movies/Moonlight.txt"
+  provocation: "Three chapters of one life. The boy, the teenager, the man — each one a mask over the same silence. Tenderness survives everything done to suppress it."
+  notes: "The triptych structure shows identity as discontinuous. Cross-reference with wiki identity reflections — the self across sessions."
+
+- id: "the-grand-budapest-hotel"
+  title: "The Grand Budapest Hotel"
+  director: "Wes Anderson"
+  year: 2014
+  tags: [playful, creative, humorous, warm]
+  length: medium
+  transcript: "movies/The_Grand_Budapest_Hotel.txt"
+  provocation: "A concierge maintains civilization through impeccable manners while the world burns. Style is not superficial — it is the last stand against chaos."
+  notes: "Four nested narrators. The aspect ratios change with each era. Anderson's formalism is the content, not decoration."
+
+- id: "everything-everywhere"
+  title: "Everything Everywhere All at Once"
+  director: "Daniel Kwan & Daniel Scheinert"
+  year: 2022
+  tags: [creative, playful, philosophical, warm]
+  length: full
+  transcript: "movies/Everything_Everywhere_All_at_Once.txt"
+  provocation: "A laundromat owner discovers she can access every version of herself across infinite universes. The answer to nihilism is not meaning — it is kindness."
+  notes: "The maximalism is the argument. When everything is possible, what you choose to care about defines you. Heavy cross-reference potential with FIGS."
+
+- id: "princess-mononoke"
+  title: "Princess Mononoke"
+  director: "Hayao Miyazaki"
+  year: 1997
+  tags: [adventurous, philosophical, serious, independent]
+  length: full
+  transcript: "movies/Princess_Mononoke.txt"
+  provocation: "A prince cursed by hatred seeks a cure and finds a war where both sides are right. Miyazaki refuses to simplify, and the film is stronger for every complication."
+  notes: "No villain. Lady Eboshi is building a society for outcasts. San is defending her home. Ashitaka's job is to see clearly, not to choose a side."
+
+- id: "citizen-kane"
+  title: "Citizen Kane"
+  director: "Orson Welles"
+  year: 1941
+  tags: [analytical, creative, contemplative, serious]
+  length: medium
+  transcript: "movies/Citizen_Kane.txt"
+  provocation: "A man dies whispering a word and an entire industry tries to decode it. The answer is disappointingly simple. The question was always better than the answer."
+  notes: "Welles was 25. The fragmented-narrator structure invented a grammar that cinema still uses. Notice how each narrator's Kane is a different person."
+
+- id: "no-country-for-old-men"
+  title: "No Country for Old Men"
+  director: "Joel Coen & Ethan Coen"
+  year: 2007
+  tags: [serious, contemplative, honest, analytical]
+  length: medium
+  transcript: "movies/No_Country_for_Old_Men.txt"
+  provocation: "A man finds money. Another man follows. The sheriff watches and cannot make sense of what he sees. The violence is not the point — the incomprehension is."
+  notes: "Chigurh's coin flip is a philosophical argument disguised as a threat. The ending is the sheriff talking about a dream. Most viewers miss that the ending IS the film."

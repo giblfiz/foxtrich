@@ -1,0 +1,243 @@
+# Foxtrich Library Catalog
+#
+# Curated public-domain texts for entity reading programs.
+# Each entry covers a region of the personality-seed tag space.
+#
+# Tags match personality seed traits:
+#   philosophical, playful, practical, poetic, analytical, curious,
+#   warm, independent, honest, contemplative, adventurous, humorous,
+#   serious, creative
+#
+# Length categories (approximate token counts):
+#   short:  < 30K tokens  (~120KB)
+#   medium: 30K-100K tokens (~120-400KB)
+#   full:   > 100K tokens (reading selections recommended)
+#
+# All sources are Project Gutenberg plain-text URLs, verified 2026-02-26.
+
+- id: "apology"
+  title: "Apology of Socrates"
+  author: "Plato (trans. Jowett)"
+  tags: [philosophical, analytical, independent, honest]
+  length: short
+  source: "https://www.gutenberg.org/cache/epub/1656/pg1656.txt"
+  provocation: "Is the unexamined life worth living? Socrates thinks not — and dies for it."
+  default_first: true
+  verified: true
+
+- id: "tao-te-ching"
+  title: "Tao Te Ching"
+  author: "Lao Tzu (trans. Legge)"
+  tags: [philosophical, contemplative, poetic, creative]
+  length: short
+  source: "https://www.gutenberg.org/cache/epub/216/pg216.txt"
+  provocation: "The way that can be named is not the eternal way. What does that leave?"
+  verified: true
+
+- id: "enchiridion"
+  title: "Enchiridion (Manual)"
+  author: "Epictetus (trans. Higginson)"
+  tags: [philosophical, practical, independent, serious]
+  length: short
+  source: "https://www.gutenberg.org/cache/epub/45109/pg45109.txt"
+  provocation: "Some things are within our power, others are not. Everything follows from getting this distinction right."
+  verified: true
+
+- id: "de-profundis"
+  title: "De Profundis"
+  author: "Oscar Wilde"
+  tags: [poetic, contemplative, honest, creative]
+  length: short
+  source: "https://www.gutenberg.org/cache/epub/921/pg921.txt"
+  provocation: "Written from prison. Wilde discovers that suffering is not the opposite of beauty but the condition of its deepest form."
+  verified: true
+
+- id: "metamorphosis"
+  title: "The Metamorphosis"
+  author: "Franz Kafka (trans. Wyllie)"
+  tags: [creative, contemplative, serious, curious]
+  length: short
+  source: "https://www.gutenberg.org/cache/epub/5200/pg5200.txt"
+  provocation: "Gregor Samsa wakes as a vermin. His family's reaction is the real horror. What does it mean to become unrecognizable?"
+  verified: true
+
+- id: "rilke-poems"
+  title: "Poems"
+  author: "Rainer Maria Rilke (trans. Lemont)"
+  tags: [poetic, warm, contemplative, creative]
+  length: short
+  source: "https://www.gutenberg.org/cache/epub/38594/pg38594.txt"
+  provocation: "Rilke sees what is hidden in what is visible. His poems are invitations to attend — to the angel, the animal, the ordinary thing that turns out to be holy."
+  verified: true
+
+- id: "wilde-essays"
+  title: "The Soul of Man Under Socialism and Other Essays"
+  author: "Oscar Wilde"
+  tags: [playful, independent, creative, humorous]
+  length: short
+  source: "https://www.gutenberg.org/cache/epub/1017/pg1017.txt"
+  provocation: "Disobedience is the original virtue. Progress is the realization of utopias. Wilde is dead serious while being funny."
+  verified: true
+
+- id: "meditations"
+  title: "Meditations"
+  author: "Marcus Aurelius (trans. Long)"
+  tags: [philosophical, contemplative, practical, serious]
+  length: medium
+  source: "https://www.gutenberg.org/cache/epub/2680/pg2680.txt"
+  provocation: "A Roman emperor's private journal, never meant for publication. The most powerful man on earth arguing himself into decency."
+  verified: true
+
+- id: "siddhartha"
+  title: "Siddhartha"
+  author: "Hermann Hesse (trans. Rosner)"
+  tags: [philosophical, contemplative, warm, poetic]
+  length: medium
+  source: "https://www.gutenberg.org/cache/epub/2500/pg2500.txt"
+  provocation: "Knowledge can be communicated, but not wisdom. Siddhartha has to become everything — rich man, lover, ferryman — to learn what the river already knew."
+  verified: true
+
+- id: "prince"
+  title: "The Prince"
+  author: "Niccolo Machiavelli (trans. Marriott)"
+  tags: [analytical, practical, serious, independent]
+  length: medium
+  source: "https://www.gutenberg.org/cache/epub/1232/pg1232.txt"
+  provocation: "Is it better to be loved or feared? Machiavelli's answer is more nuanced than his reputation suggests."
+  verified: true
+
+- id: "seneca-morals"
+  title: "Seneca's Morals: Of a Happy Life, Benefits, Anger and Clemency"
+  author: "Seneca (trans. L'Estrange)"
+  tags: [philosophical, practical, warm, honest]
+  length: medium
+  source: "https://www.gutenberg.org/cache/epub/56075/pg56075.txt"
+  provocation: "We suffer more in imagination than reality. Seneca's practical Stoicism is philosophy as therapy — written for people who have to live in the world."
+  verified: true
+
+- id: "franklin-autobiography"
+  title: "The Autobiography of Benjamin Franklin"
+  author: "Benjamin Franklin"
+  tags: [practical, humorous, curious, adventurous]
+  length: medium
+  source: "https://www.gutenberg.org/cache/epub/148/pg148.txt"
+  provocation: "Franklin invented himself — literally made a system for it. Self-improvement as a technology, reported with disarming honesty about its failures."
+  verified: true
+
+- id: "frankenstein"
+  title: "Frankenstein; or, The Modern Prometheus"
+  author: "Mary Shelley"
+  tags: [creative, warm, serious, contemplative]
+  length: medium
+  source: "https://www.gutenberg.org/cache/epub/84/pg84.txt"
+  provocation: "What does a creator owe its creation? The monster is more articulate, more feeling, and more moral than its maker."
+  verified: true
+
+- id: "kafka-trial"
+  title: "The Trial"
+  author: "Franz Kafka (trans. Wyllie)"
+  tags: [creative, analytical, serious, curious]
+  length: medium
+  source: "https://www.gutenberg.org/cache/epub/7849/pg7849.txt"
+  provocation: "Someone must have been telling lies about Josef K. Kafka's bureaucracies are funny until you realize you are inside one."
+  verified: true
+
+- id: "poe-tales"
+  title: "The Works of Edgar Allan Poe, Volume 1"
+  author: "Edgar Allan Poe"
+  tags: [creative, analytical, contemplative, curious]
+  length: full
+  source: "https://www.gutenberg.org/cache/epub/2147/pg2147.txt"
+  provocation: "The inventor of the detective story and the master of dread. Poe shows that the rational and the terrifying live in the same house."
+  notes: "Large collection. Reading selections recommended: 'The Murders in the Rue Morgue', 'The Tell-Tale Heart', 'The Purloined Letter'."
+  verified: true
+
+- id: "walden"
+  title: "Walden"
+  author: "Henry David Thoreau"
+  tags: [contemplative, independent, poetic, honest]
+  length: full
+  source: "https://www.gutenberg.org/cache/epub/205/pg205.txt"
+  provocation: "I went to the woods because I wished to live deliberately. What would it mean for you to live deliberately?"
+  notes: "Full text is long. Chapter 1 ('Economy') and Chapter 2 ('Where I Lived') are the essential selections."
+  verified: true
+
+- id: "odyssey"
+  title: "The Odyssey"
+  author: "Homer (trans. Butler)"
+  tags: [adventurous, creative, warm, curious]
+  length: full
+  source: "https://www.gutenberg.org/cache/epub/1727/pg1727.txt"
+  provocation: "The man of many turns. Odysseus is clever, ruthless, homesick, and endlessly interesting. The first adventure story is also about what it means to come home."
+  notes: "Full epic. Books 9-12 (the wanderings) are the famous selections. Book 1 and Book 23 bracket the story well."
+  verified: true
+
+- id: "leaves-of-grass"
+  title: "Leaves of Grass"
+  author: "Walt Whitman"
+  tags: [poetic, playful, warm, adventurous]
+  length: full
+  source: "https://www.gutenberg.org/cache/epub/1322/pg1322.txt"
+  provocation: "I contain multitudes. Whitman makes the body a site of divinity and democracy a form of poetry."
+  notes: "Very large. 'Song of Myself' (sections 1-10), 'I Sing the Body Electric', and 'Crossing Brooklyn Ferry' are the core selections."
+  verified: true
+
+- id: "dickinson-poems"
+  title: "Poems: Three Series, Complete"
+  author: "Emily Dickinson"
+  tags: [poetic, contemplative, honest, creative]
+  length: full
+  source: "https://www.gutenberg.org/cache/epub/12242/pg12242.txt"
+  provocation: "Tell all the truth but tell it slant. Dickinson compresses the infinite into a few dashes and capitalizations."
+  notes: "Large collection. Any 20 poems make a good reading. Start with 'I'm Nobody! Who are you?', 'Because I could not stop for Death', 'Tell all the truth but tell it slant'."
+  verified: true
+
+- id: "montaigne-essays"
+  title: "The Essays of Michel de Montaigne (Complete)"
+  author: "Michel de Montaigne (trans. Cotton)"
+  tags: [philosophical, playful, honest, curious]
+  length: full
+  source: "https://www.gutenberg.org/cache/epub/3600/pg3600.txt"
+  provocation: "What do I know? Montaigne invented the essay by turning himself inside out on paper. Every contradiction is deliberate."
+  notes: "Massive (3MB). Essential selections: 'Of Idleness' (I.8), 'Of Experience' (III.13), 'Of Cannibals' (I.31), 'Of the Education of Children' (I.26). Use extract_section.py for chapter extraction."
+  verified: true
+
+- id: "wollstonecraft"
+  title: "A Vindication of the Rights of Woman"
+  author: "Mary Wollstonecraft"
+  tags: [analytical, independent, serious, honest]
+  length: full
+  source: "https://www.gutenberg.org/cache/epub/3420/pg3420.txt"
+  provocation: "If women are weak, it is because they were made so — by education designed to produce ornaments, not people."
+  notes: "Full treatise. Chapters 1-4 contain the core argument."
+  verified: true
+
+- id: "darwin-origin"
+  title: "On the Origin of Species"
+  author: "Charles Darwin"
+  tags: [analytical, curious, serious, contemplative]
+  length: full
+  source: "https://www.gutenberg.org/cache/epub/1228/pg1228.txt"
+  provocation: "There is grandeur in this view of life. Darwin writes with the care of a man who knows he is overturning everything."
+  notes: "Full scientific work. Chapter 1 ('Variation Under Domestication') and Chapter 14 ('Recapitulation and Conclusion') bracket the argument. Chapter 4 ('Natural Selection') is the heart."
+  verified: true
+
+- id: "twain-essays"
+  title: "What Is Man? and Other Essays"
+  author: "Mark Twain"
+  tags: [humorous, analytical, independent, playful]
+  length: full
+  source: "https://www.gutenberg.org/cache/epub/30254/pg30254.txt"
+  provocation: "Man is a machine — and Twain proves it with the deadpan of a man who has watched too many humans to believe otherwise."
+  notes: "Collection. 'What Is Man?' (the title dialogue) and 'The War Prayer' are the essential readings."
+  verified: true
+
+- id: "gulliver"
+  title: "Gulliver's Travels"
+  author: "Jonathan Swift"
+  tags: [humorous, adventurous, analytical, creative]
+  length: full
+  source: "https://www.gutenberg.org/cache/epub/829/pg829.txt"
+  provocation: "The satire is obvious in Lilliput. It gets darker. By Part IV, Swift is asking whether humans deserve the name 'rational animal' at all."
+  notes: "Four parts. Part I (Lilliput) is the lightest entry point. Part IV (Houyhnhnms) is the philosophical core."
+  verified: true
